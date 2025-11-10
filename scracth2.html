@@ -1,0 +1,52 @@
+
+
+
+
+<div class=" d-flex" style="width: 100vw; height: 100vh; justify-content: center; align-items: center;">
+  
+  
+  <div class="card"><h1 style="color: blue;"><i class="fas fa-ticket-alt"></i> Number Match Scratch Card</h1>
+    <div class="instructions">
+      <p style="text-align: center;">Scratch the card to reveal numbers! Find <strong>3 matching numbers</strong> to win!</p>
+      <p style="text-align: center;">Scratch at least {{ scratchThreshold }}% to automatically reveal all numbers.</p>
+    </div>
+
+    <div class="scratch-container">
+      <div class="numbers-grid">
+        <div *ngFor="let number of numbers; let i = index" 
+             class="number-cell"
+             [class.revealed]="revealedNumbers[i]" >
+          {{ revealedNumbers[i] ? number : '?' }}
+        </div>
+      </div>
+      <canvas #canvas id="scratchCanvas"></canvas>
+    </div>
+    
+    <div class="controls">
+      <button (click)="resetScratchCard()" ><i class="fas fa-sync-alt"></i> New Game</button>
+      <button (click)="revealAll()"><i class="fas fa-eye"></i> Reveal All</button>
+      <button (click)="winpercentage() ">increase win percentage</button>
+    </div>
+  <div class="stats">
+    <div class="stat-item">
+      Scratched: <span id="scratchedPercentage">{{ scratchedPercentage }}%</span>
+    </div>
+    <div class="stat-item">
+      Status: <span id="status" [style.color]="statusColor">{{ status }}</span>
+      <div class="tooltip">
+        <i class="fas fa-info-circle"></i>
+        <span class="tooltiptext">Find 3 matching numbers to win!</span>
+      </div>
+    </div>
+  </div>    
+  </div>
+  
+
+</div>
+
+<div class="popup-overlay" *ngIf="winpercentages">
+
+  <div class="popup">
+    <button style="float: inline-end;" (click)="winpercentages=!winpercentages"> X</button>
+  </div>
+</div>
